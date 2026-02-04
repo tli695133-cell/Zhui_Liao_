@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隹与了 - 日记应用</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>隹与了</h1>
+            <button id="add-note-btn" class="btn-primary">+ 新建日记</button>
+        </header>
+        
+        <div id="notes-container"></div>
+        
+        <div id="note-editor" class="hidden">
+            <div class="editor-header">
+                <h2>编辑日记</h2>
+                <button id="close-editor-btn" class="btn-secondary">&times;</button>
+            </div>
+            <div class="editor-content">
+                <div class="form-group">
+                    <label for="note-title">标题</label>
+                    <input type="text" id="note-title" placeholder="请输入日记标题">
+                </div>
+                <div class="form-group">
+                    <label for="note-date">日期</label>
+                    <input type="date" id="note-date">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">内容</label>
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn" data-action="bold"><i class="fas fa-bold"></i></button>
+                        <button class="toolbar-btn" data-action="italic"><i class="fas fa-italic"></i></button>
+                        <button class="toolbar-btn" data-action="list-ul"><i class="fas fa-list-ul"></i></button>
+                        <button class="toolbar-btn" data-action="list-ol"><i class="fas fa-list-ol"></i></button>
+                    </div>
+                    <div id="note-content" contenteditable="true" placeholder="请输入日记内容"></div>
+                </div>
+                <div class="form-group">
+                    <label for="note-image">图片</label>
+                    <div id="image-upload" class="image-upload-area">
+                        <p>点击或拖拽上传图片</p>
+                        <input type="file" id="note-image" accept="image/*" multiple>
+                    </div>
+                    <div id="image-preview" class="image-preview-container"></div>
+                </div>
+            </div>
+            <div class="editor-footer">
+                <button id="save-note-btn" class="btn-primary">保存日记</button>
+            </div>
+        </div>
+        
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

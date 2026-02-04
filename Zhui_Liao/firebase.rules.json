@@ -1,0 +1,54 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid",
+        "notes": {
+          "$noteId": {
+            ".read": "$uid === auth.uid",
+            ".write": "$uid === auth.uid"
+          }
+        },
+        "images": {
+          "$imageId": {
+            ".read": "$uid === auth.uid",
+            ".write": "$uid === auth.uid"
+          }
+        }
+      }
+    },
+    "collaboration": {
+      "$noteId": {
+        ".read": "auth !== null",
+        ".write": "auth !== null",
+        "users": {
+          "$userId": {
+            ".read": "auth !== null",
+            ".write": "auth !== null"
+          }
+        },
+        "cursors": {
+          "$uid": {
+            ".read": "auth !== null",
+            ".write": "$uid === auth.uid"
+          }
+        },
+        "content": {
+          ".read": "auth !== null",
+          ".write": "auth !== null"
+        },
+        "title": {
+          ".read": "auth !== null",
+          ".write": "auth !== null"
+        }
+      }
+    },
+    "history": {
+      "$noteId": {
+        ".read": "auth !== null",
+        ".write": "auth !== null"
+      }
+    }
+  }
+}
